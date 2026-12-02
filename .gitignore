@@ -11,3 +11,8 @@ Debug/
 */Debug/
 */Release/
 .metadata/
+
+# 其他构建/缓存产物
+*.bin
+__pycache__/
+*.pyc

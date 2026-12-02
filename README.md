@@ -24,6 +24,8 @@
 | --- | --- | --- |
 | `lab01_led` | 实验 1：LED 流水灯 | ✅ 已完成 |
 | `lab02_matrix_key` | 实验 2：矩阵键盘 | ✅ 已完成 |
+| `lab03_key_timer` | 实验 3：按键中断与定时器周期控制 | ✅ 已完成 |
+| `lab04_clock_monitor` | 实验 4：串口上报与手机网页监测 | ✅ 已完成 |
 
 > 后续实验：新建 `labXX_主题` 文件夹 → 放入 `code/`、`report/`、`screenshots/` → 更新本表 → 推送。
 
