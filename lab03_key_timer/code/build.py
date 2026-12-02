@@ -1,5 +1,6 @@
 from pathlib import Path
 import subprocess
+import os
 import shutil
 import sys
 variant = sys.argv[1] if len(sys.argv) > 1 else "base"
@@ -8,7 +9,16 @@ if variant not in options: raise SystemExit("build.py [base|arr|fast]")
 p = Path(__file__).resolve().parent
 gcc = shutil.which("arm-none-eabi-gcc")
 if not gcc:
-    gcc = str(next(Path("C:/ST").rglob("arm-none-eabi-gcc.exe")))
+    roots = [Path("C:/ST"), Path("D:/st"),
+             Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "STMicroelectronics",
+             Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)")) / "STMicroelectronics"]
+    candidates = []
+    for root in roots:
+        if root.exists():
+            candidates += sorted(root.rglob("arm-none-eabi-gcc.exe"))
+    if not candidates:
+        raise SystemExit("arm-none-eabi-gcc not found (looked under C:/ST, D:/st, Program Files/STMicroelectronics)")
+    gcc = str(candidates[-1])
 tools = Path(gcc).parent
 out = p / "Debug" if variant == "base" else p / "Variants" / variant
 out.mkdir(exist_ok=True, parents=True)

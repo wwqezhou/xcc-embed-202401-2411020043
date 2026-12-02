@@ -41,8 +41,10 @@
 网页实时显示温度、湿度、趋势曲线、采样序号与数据时效；LCD 同步显示时间与温湿度；
 点击校时后开发板时钟与电脑时间一致。实板截图见 `screenshots/`：
 
-| 网页（实板数据） | LCD 离线验证 |
+| 网页（实板数据，含校时成功） | 开发板 LCD 与数码管显示 |
 | --- | --- |
+| ![web-real-2](screenshots/web-real-2.jpg) | ![lcd-real](screenshots/lcd-real.jpg) |
+| 网页（手机端实板数据） | LCD 离线验证 |
 | ![web-real](screenshots/web-real.png) | ![lcd-offline](screenshots/lcd-offline.png) |
 
 ## 文件说明

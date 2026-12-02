@@ -50,7 +50,11 @@
 复位后 L7 常亮；按一次 K1 后 L7 开始按设定周期闪烁，再按一次恢复常亮；
 正常连续按下/释放每次只切换一次，长按约 2 s 只触发一次，松开重按可再次切换。
 
-> 现象截图请放入 `screenshots/` 目录。
+| 图 3-1 复位常亮 | 图 3-2 按 K1 后闪烁 | 图 3-3 闪烁过程（1） |
+| --- | --- | --- |
+| ![图3-1 复位常亮](screenshots/screenshot_01.jpg) | ![图3-2 按K1闪烁](screenshots/screenshot_02.jpg) | ![图3-3 闪烁过程](screenshots/screenshot_03.jpg) |
+| ![图3-4 闪烁过程](screenshots/screenshot_04.jpg) | ![图3-5 闪烁过程](screenshots/screenshot_05.jpg) | |
+
 
 ## 文件说明
 

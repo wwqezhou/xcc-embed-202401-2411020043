@@ -5,6 +5,7 @@ firmware can be compiled and verified on a machine without the IDE GUI.
 Outputs: Debug/ClockMonitor.elf, .hex, .bin, .map plus a size report.
 """
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -12,9 +13,15 @@ import sys
 p = Path(__file__).resolve().parent
 gcc = shutil.which("arm-none-eabi-gcc")
 if not gcc:
-    candidates = sorted(Path("C:/ST").rglob("arm-none-eabi-gcc.exe"))
+    roots = [Path("C:/ST"), Path("D:/st"),
+             Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "STMicroelectronics",
+             Path(os.environ.get("ProgramFiles(x86)", "C:/Program Files (x86)")) / "STMicroelectronics"]
+    candidates = []
+    for root in roots:
+        if root.exists():
+            candidates += sorted(root.rglob("arm-none-eabi-gcc.exe"))
     if not candidates:
-        raise SystemExit("arm-none-eabi-gcc not found")
+        raise SystemExit("arm-none-eabi-gcc not found (looked under C:/ST, D:/st, Program Files/STMicroelectronics)")
     gcc = str(candidates[-1])
 tools = Path(gcc).parent
 
